@@ -1,0 +1,26 @@
+type Product{
+    id: ID
+    productName: String
+    category: String
+    price: Float
+    stock: Int
+}
+
+input ProductInput {
+    productName: String
+    category: String
+    price: Float
+    stock: Int
+}
+
+type Query{
+    getAllProducts: [Product]
+    getProductsByCategory(category: String) : [Product]
+    getProductsById(id: Int) : Product
+}
+
+
+type Mutation{
+    addProductToInventory(productInput: ProductInput): Product
+    updateStockById(id: Int, newStock: Int): Product
+}
